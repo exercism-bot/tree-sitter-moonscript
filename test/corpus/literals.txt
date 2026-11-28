@@ -1,0 +1,212 @@
+================================================================================
+Numbers
+================================================================================
+
+a = 1
+b = 3.14
+c = .5
+d = 1e9
+e = 0xFF
+f = 2e-3
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number))))
+
+================================================================================
+Strings
+================================================================================
+
+a = 'single \'quoted\''
+b = "double"
+c = ""
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (string)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (string
+        (string_content))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (string))))
+
+================================================================================
+Interpolation
+================================================================================
+
+msg = "One for #{name}, one for #{"me"}."
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (string
+        (string_content)
+        (interpolation
+          (identifier))
+        (string_content)
+        (interpolation
+          (string
+            (string_content)))
+        (string_content)))))
+
+================================================================================
+Escapes in double-quoted strings
+================================================================================
+
+s = "tab\there \"quoted\" #not"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (string_content)
+        (string_content)))))
+
+================================================================================
+Long strings
+================================================================================
+
+wordy = re.compile [[
+  number <- %d+
+]]
+x = [==[a]]b]==]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (call
+        (dot_index
+          (identifier)
+          (property_identifier))
+        (arguments
+          (string)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (string))))
+
+================================================================================
+Booleans and nil
+================================================================================
+
+x = true
+y = false
+z = nil
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (true)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (false)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (nil))))
+
+================================================================================
+Self references
+================================================================================
+
+@items = {}
+@@count += 1
+f @
+x = @items[#@items]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (self_field
+        (property_identifier)))
+    (expression_list
+      (table)))
+  (update_assignment
+    (class_field
+      (property_identifier))
+    (number))
+  (expression_statement
+    (call
+      (identifier)
+      (arguments
+        (self))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (index_expression
+        (self_field
+          (property_identifier))
+        (unary_expression
+          (self_field
+            (property_identifier)))))))

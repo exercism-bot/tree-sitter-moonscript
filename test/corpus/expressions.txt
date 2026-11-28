@@ -1,0 +1,363 @@
+================================================================================
+Operators
+================================================================================
+
+a = x + y * z
+b = x ^ 2 ^ 3
+c = a .. b .. c
+d = not a and b or c
+e = #t > 0 and x != y
+f = a // b % c
+g = score & (1 << (i - 1))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (identifier)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (number)
+          (number)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (identifier)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (binary_expression
+          (unary_expression
+            (identifier))
+          (identifier))
+        (identifier))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (binary_expression
+          (unary_expression
+            (identifier))
+          (number))
+        (binary_expression
+          (identifier)
+          (identifier)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (identifier))
+        (identifier))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (identifier)
+        (parenthesized_expression
+          (binary_expression
+            (number)
+            (parenthesized_expression
+              (binary_expression
+                (identifier)
+                (number)))))))))
+
+================================================================================
+Unary minus and command calls
+================================================================================
+
+a = f -1
+b = f - 1
+c = f-1
+d = -x
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (call
+        (identifier)
+        (arguments
+          (unary_expression
+            (number))))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (identifier)
+        (number))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (binary_expression
+        (identifier)
+        (number))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (unary_expression
+        (identifier)))))
+
+================================================================================
+Calls
+================================================================================
+
+f!
+f()
+f(1, 2)
+f 1, 2
+print "hello"
+table.insert @items, item
+obj\method!
+s\sub(i, i)\upper!
+x = math.floor (v2 / v1)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call
+      (identifier)
+      (arguments)))
+  (expression_statement
+    (call
+      (identifier)
+      (arguments)))
+  (expression_statement
+    (call
+      (identifier)
+      (arguments
+        (number)
+        (number))))
+  (expression_statement
+    (call
+      (identifier)
+      (arguments
+        (number)
+        (number))))
+  (expression_statement
+    (call
+      (identifier)
+      (arguments
+        (string
+          (string_content)))))
+  (expression_statement
+    (call
+      (dot_index
+        (identifier)
+        (property_identifier))
+      (arguments
+        (self_field
+          (property_identifier))
+        (identifier))))
+  (expression_statement
+    (call
+      (method_index
+        (identifier)
+        (property_identifier))
+      (arguments)))
+  (expression_statement
+    (call
+      (method_index
+        (call
+          (method_index
+            (identifier)
+            (property_identifier))
+          (arguments
+            (identifier)
+            (identifier)))
+        (property_identifier))
+      (arguments)))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (call
+        (dot_index
+          (identifier)
+          (property_identifier))
+        (arguments
+          (parenthesized_expression
+            (binary_expression
+              (identifier)
+              (identifier))))))))
+
+================================================================================
+Nested command calls
+================================================================================
+
+assert not (wins.X and num.O >= num.X), "message"
+string.char (byte - base + key) % 26 + base
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call
+      (identifier)
+      (arguments
+        (unary_expression
+          (parenthesized_expression
+            (binary_expression
+              (dot_index
+                (identifier)
+                (property_identifier))
+              (binary_expression
+                (dot_index
+                  (identifier)
+                  (property_identifier))
+                (dot_index
+                  (identifier)
+                  (property_identifier))))))
+        (string
+          (string_content)))))
+  (expression_statement
+    (call
+      (dot_index
+        (identifier)
+        (property_identifier))
+      (arguments
+        (binary_expression
+          (binary_expression
+            (parenthesized_expression
+              (binary_expression
+                (binary_expression
+                  (identifier)
+                  (identifier))
+                (identifier)))
+            (number))
+          (identifier))))))
+
+================================================================================
+Arguments on continuation lines
+================================================================================
+
+assert span >= 0,
+  'span must not be negative'
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call
+      (identifier)
+      (arguments
+        (binary_expression
+          (identifier)
+          (number))
+        (string)))))
+
+================================================================================
+Index and slice
+================================================================================
+
+x = t[1]
+y = t[#t]
+z = row[i, i + 1]
+w = list[2,]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (index_expression
+        (identifier)
+        (number))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (index_expression
+        (identifier)
+        (unary_expression
+          (identifier)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (slice_expression
+        (identifier)
+        (identifier)
+        (binary_expression
+          (identifier)
+          (number)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (slice_expression
+        (identifier)
+        (number)))))
+
+================================================================================
+With blocks
+================================================================================
+
+t = with parse_timestamp timestamp
+  .min = 0
+  .sec = 0
+  \normalize!
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (with_expression
+        (expression_list
+          (call
+            (identifier)
+            (arguments
+              (identifier))))
+        (block
+          (assignment
+            (variable_list
+              (with_dot_index
+                (property_identifier)))
+            (expression_list
+              (number)))
+          (assignment
+            (variable_list
+              (with_dot_index
+                (property_identifier)))
+            (expression_list
+              (number)))
+          (expression_statement
+            (call
+              (with_method_index
+                (property_identifier))
+              (arguments))))))))

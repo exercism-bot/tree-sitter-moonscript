@@ -1,0 +1,228 @@
+================================================================================
+Assignment and multiple assignment
+================================================================================
+
+i, j = 1, #items
+@items[i], @items[j] = @items[j], @items[i]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier)
+      (identifier))
+    (expression_list
+      (number)
+      (unary_expression
+        (identifier))))
+  (assignment
+    (variable_list
+      (index_expression
+        (self_field
+          (property_identifier))
+        (identifier))
+      (index_expression
+        (self_field
+          (property_identifier))
+        (identifier)))
+    (expression_list
+      (index_expression
+        (self_field
+          (property_identifier))
+        (identifier))
+      (index_expression
+        (self_field
+          (property_identifier))
+        (identifier)))))
+
+================================================================================
+Update assignment
+================================================================================
+
+i += 1
+j -= 1
+s ..= "x"
+n //= 2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (update_assignment
+    (identifier)
+    (number))
+  (update_assignment
+    (identifier)
+    (number))
+  (update_assignment
+    (identifier)
+    (string
+      (string_content)))
+  (update_assignment
+    (identifier)
+    (number)))
+
+================================================================================
+Local, import and export
+================================================================================
+
+local coin
+local *
+import sum from require 'lib/math'
+import distinct, intersection from require 'lib/table'
+export answer = 42
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (local_declaration
+    (variable_list
+      (identifier)))
+  (local_declaration)
+  (import_statement
+    (identifier)
+    (call
+      (identifier)
+      (arguments
+        (string))))
+  (import_statement
+    (identifier)
+    (identifier)
+    (call
+      (identifier)
+      (arguments
+        (string))))
+  (export_statement
+    (variable_list
+      (identifier))
+    (expression_list
+      (number))))
+
+================================================================================
+Return, break and continue
+================================================================================
+
+return 2 if n == 1
+return
+break
+continue unless sieve[p]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decorated_statement
+    (return_statement
+      (expression_list
+        (number)))
+    (if_decorator
+      (binary_expression
+        (identifier)
+        (number))))
+  (return_statement)
+  (break_statement)
+  (decorated_statement
+    (continue_statement)
+    (unless_decorator
+      (index_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Decorators
+================================================================================
+
+result ..= 'Pling' if num % 3 == 0 else ''
+x += 1 for x in *xs
+print n for n = 1, 10 when n % 2 == 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decorated_statement
+    (update_assignment
+      (identifier)
+      (string))
+    (if_decorator
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (number))
+        (number))
+      (string)))
+  (decorated_statement
+    (update_assignment
+      (identifier)
+      (number))
+    (comprehension_decorator
+      (for_in_clause
+        (name_list
+          (identifier))
+        (unpack
+          (identifier)))))
+  (decorated_statement
+    (expression_statement
+      (call
+        (identifier)
+        (arguments
+          (identifier))))
+    (comprehension_decorator
+      (for_clause
+        (identifier)
+        (number)
+        (number))
+      (when_clause
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (number))
+          (number))))))
+
+================================================================================
+Trailing comment
+================================================================================
+
+re = require 're'       -- a comment
+x = 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (call
+        (identifier)
+        (arguments
+          (string)))))
+  (comment)
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number))))
+
+================================================================================
+Comments between statements
+================================================================================
+
+-- top
+x = 1
+  -- indented comment
+y = 2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number)))
+  (comment)
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (number))))

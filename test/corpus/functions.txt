@@ -1,0 +1,212 @@
+================================================================================
+Function definitions
+================================================================================
+
+f = -> 1
+g = (a, b) -> a + b
+h = (name = "you") -> "One for #{name}"
+k = (...) =>
+  args = {...}
+  #args
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (function_definition
+        (expression_statement
+          (number)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (function_definition
+        (parameters
+          (parameter
+            (identifier))
+          (parameter
+            (identifier)))
+        (expression_statement
+          (binary_expression
+            (identifier)
+            (identifier))))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (function_definition
+        (parameters
+          (default_parameter
+            (identifier)
+            (string
+              (string_content))))
+        (expression_statement
+          (string
+            (string_content)
+            (interpolation
+              (identifier)))))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (call
+        (parenthesized_expression
+          (vararg))
+        (arguments
+          (function_definition
+            (block
+              (assignment
+                (variable_list
+                  (identifier))
+                (expression_list
+                  (table
+                    (vararg))))
+              (expression_statement
+                (unary_expression
+                  (identifier))))))))))
+
+================================================================================
+Function with block body
+================================================================================
+
+leap_year = (year) ->
+  is_divisible_by = (num) -> year % num == 0
+
+  (is_divisible_by 4) and (not is_divisible_by 100) or (is_divisible_by 400)
+
+return leap_year
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (function_definition
+        (parameters
+          (parameter
+            (identifier)))
+        (block
+          (assignment
+            (variable_list
+              (identifier))
+            (expression_list
+              (function_definition
+                (parameters
+                  (parameter
+                    (identifier)))
+                (expression_statement
+                  (binary_expression
+                    (binary_expression
+                      (identifier)
+                      (identifier))
+                    (number))))))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (parenthesized_expression
+                  (call
+                    (identifier)
+                    (arguments
+                      (number))))
+                (parenthesized_expression
+                  (unary_expression
+                    (call
+                      (identifier)
+                      (arguments
+                        (number))))))
+              (parenthesized_expression
+                (call
+                  (identifier)
+                  (arguments
+                    (number))))))))))
+  (return_statement
+    (expression_list
+      (identifier))))
+
+================================================================================
+Function arguments
+================================================================================
+
+table.sort @_sorted, (a, b) -> b < a
+ops[#ops + 1] = () -> @_stack[#@_stack + 1] = num
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call
+      (dot_index
+        (identifier)
+        (property_identifier))
+      (arguments
+        (self_field
+          (property_identifier))
+        (function_definition
+          (parameters
+            (parameter
+              (identifier))
+            (parameter
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (identifier)))))))
+  (assignment
+    (variable_list
+      (index_expression
+        (identifier)
+        (binary_expression
+          (unary_expression
+            (identifier))
+          (number))))
+    (expression_list
+      (function_definition
+        (parameters)
+        (assignment
+          (variable_list
+            (index_expression
+              (self_field
+                (property_identifier))
+              (binary_expression
+                (unary_expression
+                  (self_field
+                    (property_identifier)))
+                (number))))
+          (expression_list
+            (identifier)))))))
+
+================================================================================
+Destructuring parameters
+================================================================================
+
+move = ({:x, :y}, @speed) => x + y
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (function_definition
+        (parameters
+          (parameter
+            (table
+              (pair
+                (shorthand_pair
+                  (identifier)))
+              (pair
+                (shorthand_pair
+                  (identifier)))))
+          (parameter
+            (self_field
+              (property_identifier))))
+        (expression_statement
+          (binary_expression
+            (identifier)
+            (identifier)))))))

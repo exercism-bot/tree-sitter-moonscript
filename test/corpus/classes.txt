@@ -1,0 +1,119 @@
+================================================================================
+Classes
+================================================================================
+
+class HighScores
+  new: (@_scores) =>
+    @_sorted = [s for s in *@_scores]
+    table.sort @_sorted, (a, b) -> b < a
+
+  scores: => @_scores
+  latest: => @_scores[#@_scores]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (class_declaration
+      (identifier)
+      (class_body
+        (expression_statement
+          (pair
+            (property_identifier)
+            (function_definition
+              (parameters
+                (parameter
+                  (self_field
+                    (property_identifier))))
+              (block
+                (assignment
+                  (variable_list
+                    (self_field
+                      (property_identifier)))
+                  (expression_list
+                    (comprehension
+                      (identifier)
+                      (for_in_clause
+                        (name_list
+                          (identifier))
+                        (unpack
+                          (self_field
+                            (property_identifier)))))))
+                (expression_statement
+                  (call
+                    (dot_index
+                      (identifier)
+                      (property_identifier))
+                    (arguments
+                      (self_field
+                        (property_identifier))
+                      (function_definition
+                        (parameters
+                          (parameter
+                            (identifier))
+                          (parameter
+                            (identifier)))
+                        (expression_statement
+                          (binary_expression
+                            (identifier)
+                            (identifier)))))))))))
+        (expression_statement
+          (pair
+            (property_identifier)
+            (function_definition
+              (expression_statement
+                (self_field
+                  (property_identifier))))))
+        (expression_statement
+          (pair
+            (property_identifier)
+            (function_definition
+              (expression_statement
+                (index_expression
+                  (self_field
+                    (property_identifier))
+                  (unary_expression
+                    (self_field
+                      (property_identifier))))))))))))
+
+================================================================================
+Class inheritance and class fields
+================================================================================
+
+class Child extends Parent
+  @count: 0
+  new: (...) =>
+    super ...
+    @@count += 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (class_declaration
+      (identifier)
+      (identifier)
+      (class_body
+        (expression_statement
+          (pair
+            (self_field
+              (property_identifier))
+            (number)))
+        (expression_statement
+          (pair
+            (property_identifier)
+            (call
+              (parenthesized_expression
+                (vararg))
+              (arguments
+                (function_definition
+                  (block
+                    (expression_statement
+                      (call
+                        (identifier)
+                        (arguments
+                          (vararg))))
+                    (update_assignment
+                      (class_field
+                        (property_identifier))
+                      (number))))))))))))

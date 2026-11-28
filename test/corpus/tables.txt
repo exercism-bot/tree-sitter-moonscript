@@ -1,0 +1,231 @@
+================================================================================
+Table literals
+================================================================================
+
+all = {
+  'eggs'
+  'peanuts'
+}
+t = {1, 2, 3}
+u = {[0]: 0, key: 'value', 'str': 1}
+v = {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (table
+        (string)
+        (string))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (table
+        (number)
+        (number)
+        (number))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (table
+        (pair
+          (number)
+          (number))
+        (pair
+          (property_identifier)
+          (string))
+        (pair
+          (string)
+          (number)))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (table))))
+
+================================================================================
+Implicit tables
+================================================================================
+
+{ :score }
+{
+  two_fer: (name = "you") -> "One for #{name}, one for me."
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (table
+      (pair
+        (shorthand_pair
+          (identifier)))))
+  (expression_statement
+    (table
+      (pair
+        (property_identifier)
+        (function_definition
+          (parameters
+            (default_parameter
+              (identifier)
+              (string
+                (string_content))))
+          (expression_statement
+            (string
+              (string_content)
+              (interpolation
+                (identifier))
+              (string_content))))))))
+
+================================================================================
+Table blocks
+================================================================================
+
+@ops =
+  ["+"]: -> 1
+  dup: -> 2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (self_field
+        (property_identifier)))
+    (table_block
+      (pair
+        (string
+          (string_content))
+        (function_definition
+          (expression_statement
+            (number))))
+      (pair
+        (property_identifier)
+        (function_definition
+          (expression_statement
+            (number)))))))
+
+================================================================================
+Table with trailing commas
+================================================================================
+
+{
+  v: root,
+  l: tree left_pre, left_in,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (table
+      (pair
+        (property_identifier)
+        (identifier))
+      (pair
+        (property_identifier)
+        (call
+          (identifier)
+          (arguments
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+Comprehensions
+================================================================================
+
+a = [s for s in *@_scores]
+b = [[0 for _ = 1, n] for row in *matrix]
+c = {l, 0 for l in *{"A", "C"}}
+d = [a for i, a in ipairs all when score > 0]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (comprehension
+        (identifier)
+        (for_in_clause
+          (name_list
+            (identifier))
+          (unpack
+            (self_field
+              (property_identifier)))))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (comprehension
+        (comprehension
+          (number)
+          (for_clause
+            (identifier)
+            (number)
+            (identifier)))
+        (for_in_clause
+          (name_list
+            (identifier))
+          (unpack
+            (identifier))))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (table_comprehension
+        (identifier)
+        (number)
+        (for_in_clause
+          (name_list
+            (identifier))
+          (unpack
+            (table
+              (string
+                (string_content))
+              (string
+                (string_content))))))))
+  (assignment
+    (variable_list
+      (identifier))
+    (expression_list
+      (comprehension
+        (identifier)
+        (for_in_clause
+          (name_list
+            (identifier)
+            (identifier))
+          (call
+            (identifier)
+            (arguments
+              (identifier))))
+        (when_clause
+          (binary_expression
+            (identifier)
+            (number)))))))
+
+================================================================================
+Destructuring assignment
+================================================================================
+
+{v1, v2} = @binary!
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment
+    (variable_list
+      (table
+        (identifier)
+        (identifier)))
+    (expression_list
+      (call
+        (self_field
+          (property_identifier))
+        (arguments)))))

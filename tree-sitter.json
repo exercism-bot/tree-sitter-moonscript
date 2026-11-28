@@ -1,0 +1,38 @@
+{
+  "grammars": [
+    {
+      "name": "moonscript",
+      "camelcase": "MoonScript",
+      "title": "MoonScript",
+      "scope": "source.moonscript",
+      "path": ".",
+      "file-types": [
+        "moon"
+      ],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "injection-regex": "^(moon|moonscript)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for MoonScript, used by Exercism's representer",
+    "authors": [
+      {
+        "name": "Exercism"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/exercism/tree-sitter-moonscript"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}
